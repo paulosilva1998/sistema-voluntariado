@@ -1,4 +1,5 @@
 const EventModel = require('../models/eventModel');
+const logger = require('../config/logger');
 
 /**
  * Serviço que implementa as regras de negócio dos eventos e ações sociais.
@@ -19,6 +20,9 @@ class EventService {
    */
   static async createEvent(data) {
     if (!data.title || !data.date || !data.location) {
+      logger.warn(
+        'Tentativa de criar evento com campos obrigatórios ausentes.'
+      );
       throw new Error('Os campos título, data e local são obrigatórios.');
     }
 
@@ -30,7 +34,11 @@ class EventService {
       max_volunteers: data.max_volunteers ? Number(data.max_volunteers) : 20
     };
 
-    return await EventModel.create(eventPayload);
+    const created = await EventModel.create(eventPayload);
+    logger.info(
+      `Novo evento registado: "${created.title}" (ID: ${created.id}).`
+    );
+    return created;
   }
 
   /**
@@ -42,6 +50,7 @@ class EventService {
   static async updateEvent(id, data) {
     const existing = await EventModel.findById(id);
     if (!existing) {
+      logger.warn(`Tentativa de atualizar evento inexistente (ID: ${id}).`);
       throw new Error('Evento não encontrado para atualização.');
     }
 
@@ -58,7 +67,9 @@ class EventService {
         : existing.max_volunteers
     };
 
-    return await EventModel.update(id, updatedPayload);
+    const updated = await EventModel.update(id, updatedPayload);
+    logger.info(`Evento atualizado (ID: ${id}).`);
+    return updated;
   }
 
   /**
@@ -69,8 +80,10 @@ class EventService {
   static async deleteEvent(id) {
     const deleted = await EventModel.delete(id);
     if (!deleted) {
+      logger.warn(`Tentativa de remover evento inexistente (ID: ${id}).`);
       throw new Error('Evento não encontrado para remoção.');
     }
+    logger.info(`Evento removido (ID: ${id}).`);
     return true;
   }
 
@@ -82,11 +95,17 @@ class EventService {
   static async validateCapacity(eventId) {
     const event = await EventModel.findById(eventId);
     if (!event) {
+      logger.warn(
+        `Validação de capacidade falhou: evento não encontrado (ID: ${eventId}).`
+      );
       throw new Error('Evento não encontrado.');
     }
 
     const currentCount = await EventModel.countVolunteersInEvent(eventId);
     if (currentCount >= event.max_volunteers) {
+      logger.warn(
+        `Capacidade máxima atingida no evento ID ${eventId} (${currentCount}/${event.max_volunteers}).`
+      );
       throw new Error(
         'O limite máximo de voluntários para este evento já foi atingido.'
       );

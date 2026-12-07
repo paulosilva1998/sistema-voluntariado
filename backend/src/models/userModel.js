@@ -1,4 +1,4 @@
-const pool = require('../config/db');
+const prisma = require('../config/prisma');
 
 /**
  * Procura um utilizador na base de dados através do e-mail.
@@ -6,10 +6,9 @@ const pool = require('../config/db');
  * @returns {Promise<Object|null>} Retorna os dados do utilizador ou null caso não exista.
  */
 async function findByEmail(email) {
-  const [rows] = await pool.query('SELECT * FROM users WHERE email = ?', [
-    email
-  ]);
-  return rows[0] || null;
+  return prisma.users.findUnique({
+    where: { email }
+  });
 }
 
 module.exports = { findByEmail };

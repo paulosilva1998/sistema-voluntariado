@@ -1,7 +1,7 @@
-const pool = require('../config/db');
+const prisma = require('../config/prisma');
 
 /**
- * Modelo para manipulação de eventos e vagas na base de dados MySQL.
+ * Modelo para manipulação de eventos e vagas na base de dados via Prisma.
  */
 class EventModel {
   /**
@@ -9,8 +9,7 @@ class EventModel {
    * @returns {Promise<Array<Object>>} Lista de eventos.
    */
   static async findAll() {
-    const [rows] = await pool.query('SELECT * FROM events');
-    return rows;
+    return prisma.events.findMany();
   }
 
   /**
@@ -19,8 +18,9 @@ class EventModel {
    * @returns {Promise<Object|null>} O registo do evento ou null se não for encontrado.
    */
   static async findById(id) {
-    const [rows] = await pool.query('SELECT * FROM events WHERE id = ?', [id]);
-    return rows[0] || null;
+    return prisma.events.findUnique({
+      where: { id: Number(id) }
+    });
   }
 
   /**
@@ -29,11 +29,9 @@ class EventModel {
    * @returns {Promise<number>} Número de inscrições registadas.
    */
   static async countVolunteersInEvent(eventId) {
-    const [rows] = await pool.query(
-      'SELECT COUNT(*) as total FROM event_volunteers WHERE event_id = ?',
-      [eventId]
-    );
-    return rows[0].total;
+    return prisma.event_volunteers.count({
+      where: { event_id: Number(eventId) }
+    });
   }
 
   /**
@@ -43,11 +41,15 @@ class EventModel {
    */
   static async create(eventData) {
     const { title, description, date, location, max_volunteers } = eventData;
-    const [result] = await pool.query(
-      'INSERT INTO events (title, description, date, location, max_volunteers) VALUES (?, ?, ?, ?, ?)',
-      [title, description, date, location, max_volunteers]
-    );
-    return { id: result.insertId, ...eventData };
+    return prisma.events.create({
+      data: {
+        title,
+        description,
+        date: new Date(date),
+        location,
+        max_volunteers: Number(max_volunteers)
+      }
+    });
   }
 
   /**
@@ -58,11 +60,16 @@ class EventModel {
    */
   static async update(id, eventData) {
     const { title, description, date, location, max_volunteers } = eventData;
-    await pool.query(
-      'UPDATE events SET title = ?, description = ?, date = ?, location = ?, max_volunteers = ? WHERE id = ?',
-      [title, description, date, location, max_volunteers, id]
-    );
-    return { id, ...eventData };
+    return prisma.events.update({
+      where: { id: Number(id) },
+      data: {
+        title,
+        description,
+        date: new Date(date),
+        location,
+        max_volunteers: Number(max_volunteers)
+      }
+    });
   }
 
   /**
@@ -71,8 +78,17 @@ class EventModel {
    * @returns {Promise<boolean>} Retorna verdadeiro se a linha foi apagada com sucesso.
    */
   static async delete(id) {
-    const [result] = await pool.query('DELETE FROM events WHERE id = ?', [id]);
-    return result.affectedRows > 0;
+    try {
+      await prisma.events.delete({
+        where: { id: Number(id) }
+      });
+      return true;
+    } catch (err) {
+      if (err.code === 'P2025') {
+        return false;
+      }
+      throw err;
+    }
   }
 }
 

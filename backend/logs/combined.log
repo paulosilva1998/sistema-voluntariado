@@ -1,0 +1,53 @@
+[2026-12-05 21:52:18] INFO: Servidor a correr em http://localhost:3000
+[2026-12-05 21:52:18] INFO: Documentação Swagger disponível em http://localhost:3000/api-docs
+[2026-12-05 21:58:39] WARN: Acesso negado em /events: token não fornecido.
+[2026-12-05 21:58:39] INFO: POST /events -> 401
+[2026-12-05 21:59:55] WARN: Falha de autenticação para o email admin@exemplo.com: Credenciais inválidas.
+[2026-12-05 21:59:55] INFO: POST /auth/login -> 401
+[2026-12-05 22:00:07] WARN: Falha de autenticação para o email admin@exemplo.com: Credenciais inválidas.
+[2026-12-05 22:00:07] INFO: POST /auth/login -> 401
+[2026-12-05 22:00:23] WARN: Falha de autenticação para o email admin@exemplo.com: Credenciais inválidas.
+[2026-12-05 22:00:23] INFO: POST /auth/login -> 401
+[2026-12-05 22:01:07] INFO: GET / -> 404
+[2026-12-05 22:01:21] INFO: GET /api-docs/ -> 304
+[2026-12-05 22:01:21] INFO: GET /api-docs/swagger-ui-init.js -> 304
+[2026-12-05 22:01:21] INFO: GET /api-docs/swagger-ui.css -> 200
+[2026-12-05 22:01:21] INFO: GET /api-docs/swagger-ui-standalone-preset.js -> 200
+[2026-12-05 22:01:21] INFO: GET /api-docs/swagger-ui-bundle.js -> 200
+[2026-12-05 22:05:00] WARN: Falha de autenticação para o email paulosil1798@gmail.com: Credenciais inválidas.
+[2026-12-05 22:05:00] INFO: POST /auth/login -> 401
+[2026-12-05 22:05:27] WARN: Falha de autenticação para o email paulosil1798@gmail.com: Credenciais inválidas.
+[2026-12-05 22:05:27] INFO: POST /auth/login -> 401
+[2026-12-05 22:05:30] WARN: Falha de autenticação para o email paulosil1798@gmail.com: Credenciais inválidas.
+[2026-12-05 22:05:30] INFO: POST /auth/login -> 401
+[2026-12-05 22:05:31] WARN: Falha de autenticação para o email paulosil1798@gmail.com: Credenciais inválidas.
+[2026-12-05 22:05:31] INFO: POST /auth/login -> 401
+[2026-12-06 23:19:17] INFO: Servidor a correr em http://localhost:3000
+[2026-12-06 23:19:17] INFO: Documentação Swagger disponível em http://localhost:3000/api-docs
+[2026-12-06 23:19:21] INFO: GET / -> 404
+[2026-12-06 23:19:24] INFO: GET /api-docs/ -> 304
+[2026-12-06 23:19:24] INFO: GET /api-docs/swagger-ui.css -> 304
+[2026-12-06 23:19:24] INFO: GET /api-docs/swagger-ui-init.js -> 304
+[2026-12-06 23:19:24] INFO: GET /api-docs/swagger-ui-bundle.js -> 304
+[2026-12-06 23:19:24] INFO: GET /api-docs/swagger-ui-standalone-preset.js -> 304
+[2026-12-06 23:34:32] INFO: Login realizado com sucesso para o email: admin@ifrs.edu.br
+[2026-12-06 23:34:32] INFO: POST /auth/login -> 200
+[2026-12-06 23:35:33] INFO: Login realizado com sucesso para o email: admin@ifrs.edu.br
+[2026-12-06 23:35:33] INFO: POST /auth/login -> 200
+[2026-12-06 23:35:41] INFO: Login realizado com sucesso para o email: admin@ifrs.edu.br
+[2026-12-06 23:35:41] INFO: POST /auth/login -> 200
+[2026-12-06 23:40:35] INFO: Login realizado com sucesso para o email: admin@voluntariado.org
+[2026-12-06 23:40:35] INFO: POST /auth/login -> 200
+[2026-12-06 23:41:21] INFO: Login realizado com sucesso para o email: admin@voluntariado.org
+[2026-12-06 23:41:21] INFO: POST /auth/login -> 200
+[2026-12-06 23:43:20] INFO: Novo evento registado: "Campanha de Agasalho 2026" (ID: 7).
+[2026-12-06 23:43:20] INFO: Evento criado com sucesso (ID: 7).
+[2026-12-06 23:43:20] INFO: POST /events -> 201
+[2026-12-06 23:44:56] INFO: Listagem de eventos concluída (5 registros).
+[2026-12-06 23:44:56] INFO: GET /events -> 200
+[2026-12-06 23:59:48] INFO: Acesso ao dashboard autorizado para o usuário ID: desconhecido
+[2026-12-06 23:59:48] INFO: GET /dashboard -> 200
+[2026-12-07 00:01:09] WARN: Acesso negado em /dashboard: token não fornecido.
+[2026-12-07 00:01:09] INFO: GET /dashboard -> 401
+[2026-12-07 00:01:55] WARN: Acesso negado em /events: token não fornecido.
+[2026-12-07 00:01:55] INFO: POST /events -> 401

@@ -1,6 +1,7 @@
 require('dotenv').config();
 const jwt = require('jsonwebtoken');
 const userModel = require('../models/userModel');
+const logger = require('../config/logger');
 
 const SECRET = process.env.JWT_SECRET || 'chave_secreta_jwt_ifrs_2026';
 
@@ -16,6 +17,7 @@ class AuthService {
    */
   static async authenticate(email, password) {
     if (!email || !password) {
+      logger.warn('Tentativa de autenticação sem e-mail ou senha.');
       throw new Error('E-mail e senha são obrigatórios.');
     }
 
